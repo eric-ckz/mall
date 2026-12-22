@@ -4,7 +4,6 @@ import cn.hutool.json.JSONUtil;
 
 /**
  * 通用返回对象
- * Created by macro on 2019/4/19.
  */
 public class CommonResult<T> {
     private long code;
@@ -26,7 +25,7 @@ public class CommonResult<T> {
      * @param data 获取的数据
      */
     public static <T> CommonResult<T> success(T data) {
-        return new CommonResult<T>(com.eric.mallcommon.api.ResultCode.SUCCESS.getCode(), com.eric.mallcommon.api.ResultCode.SUCCESS.getMessage(), data);
+        return new CommonResult<T>(ResultCode.SUCCESS.getCode(), ResultCode.SUCCESS.getMessage(), data);
     }
 
     /**
@@ -36,14 +35,14 @@ public class CommonResult<T> {
      * @param  message 提示信息
      */
     public static <T> CommonResult<T> success(T data, String message) {
-        return new CommonResult<T>(com.eric.mallcommon.api.ResultCode.SUCCESS.getCode(), message, data);
+        return new CommonResult<T>(ResultCode.SUCCESS.getCode(), message, data);
     }
 
     /**
      * 失败返回结果
      * @param errorCode 错误码
      */
-    public static <T> CommonResult<T> failed(com.eric.mallcommon.api.IErrorCode errorCode) {
+    public static <T> CommonResult<T> failed(IErrorCode errorCode) {
         return new CommonResult<T>(errorCode.getCode(), errorCode.getMessage(), null);
     }
 
@@ -52,7 +51,7 @@ public class CommonResult<T> {
      * @param errorCode 错误码
      * @param message 错误信息
      */
-    public static <T> CommonResult<T> failed(com.eric.mallcommon.api.IErrorCode errorCode, String message) {
+    public static <T> CommonResult<T> failed(IErrorCode errorCode, String message) {
         return new CommonResult<T>(errorCode.getCode(), message, null);
     }
 
@@ -61,21 +60,21 @@ public class CommonResult<T> {
      * @param message 提示信息
      */
     public static <T> CommonResult<T> failed(String message) {
-        return new CommonResult<T>(com.eric.mallcommon.api.ResultCode.FAILED.getCode(), message, null);
+        return new CommonResult<T>(ResultCode.FAILED.getCode(), message, null);
     }
 
     /**
      * 失败返回结果
      */
     public static <T> CommonResult<T> failed() {
-        return failed(com.eric.mallcommon.api.ResultCode.FAILED);
+        return failed(ResultCode.FAILED);
     }
 
     /**
      * 参数验证失败返回结果
      */
     public static <T> CommonResult<T> validateFailed() {
-        return failed(com.eric.mallcommon.api.ResultCode.VALIDATE_FAILED);
+        return failed(ResultCode.VALIDATE_FAILED);
     }
 
     /**
@@ -83,21 +82,21 @@ public class CommonResult<T> {
      * @param message 提示信息
      */
     public static <T> CommonResult<T> validateFailed(String message) {
-        return new CommonResult<T>(com.eric.mallcommon.api.ResultCode.VALIDATE_FAILED.getCode(), message, null);
+        return new CommonResult<T>(ResultCode.VALIDATE_FAILED.getCode(), message, null);
     }
 
     /**
      * 未登录返回结果
      */
     public static <T> CommonResult<T> unauthorized(T data) {
-        return new CommonResult<T>(com.eric.mallcommon.api.ResultCode.UNAUTHORIZED.getCode(), com.eric.mallcommon.api.ResultCode.UNAUTHORIZED.getMessage(), data);
+        return new CommonResult<T>(ResultCode.UNAUTHORIZED.getCode(), ResultCode.UNAUTHORIZED.getMessage(), data);
     }
 
     /**
      * 未授权返回结果
      */
     public static <T> CommonResult<T> forbidden(T data) {
-        return new CommonResult<T>(com.eric.mallcommon.api.ResultCode.FORBIDDEN.getCode(), com.eric.mallcommon.api.ResultCode.FORBIDDEN.getMessage(), data);
+        return new CommonResult<T>(ResultCode.FORBIDDEN.getCode(), ResultCode.FORBIDDEN.getMessage(), data);
     }
 
     public long getCode() {
