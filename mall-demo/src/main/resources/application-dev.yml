@@ -1,0 +1,13 @@
+spring:
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+        namespace: mall-dev
+      config:
+        server-addr: localhost:8848
+        file-extension: yaml
+        namespace: mall-dev
+  config:
+    import:
+      - nacos:mall-demo-dev.yaml?refreshEnabled=true
