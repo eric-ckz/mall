@@ -21,6 +21,7 @@
         <module>mall-mbg</module>
         <module>mall-demo</module>
         <module>mall-gateway</module>
+        <module>mall-auth</module>
         <!-- 后续每解锁一个 Stage，再在这里逐个追加 <module> -->
     </modules>
 
